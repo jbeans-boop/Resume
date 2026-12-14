@@ -11,7 +11,7 @@
 :root {
   --maincolor: #2563eb;        /* main color: buttons, links, highlights */
   --accent-soft: #dbeafe;   /* light version of accent (tags, hovers) */
-  --bg: #f8fafc;            /* page background */
+  --bg: #6ce71b;            /* page background */
   --card: #ffffff;          /* card / box background */
   --text: #3e63b9;          /* main text */
   --muted: #64748b;         /* lighter secondary text */
