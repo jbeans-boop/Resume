@@ -25,13 +25,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --accent: #60a5fa; --accent-soft: #1e3a8a;
-    --bg: #0b1220; --card: #111a2e; --text: #e5e7eb;
+    --bg: #61a324; --card: #111a2e; --text: #e5e7eb;
     --muted: #94a3b8; --border: #1f2a44;
   }
 }
 :root[data-theme="dark"] {
   --accent: #60a5fa; --accent-soft: #1e3a8a;
-  --bg: #0b1220; --card: #111a2e; --text: #e5e7eb;
+  --bg: #317412; --card: #111a2e; --text: #e5e7eb;
   --muted: #94a3b8; --border: #1f2a44;
 }
 
