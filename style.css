@@ -1,95 +1,405 @@
+
 /* ==========================================================
-   STYLE.CSS — controls how the site LOOKS
-   ----------------------------------------------------------
-   Quick edit guide:
-   1. Change colors/fonts in the ":root" block below (easiest).
-   2. Everything else uses those variables, so one change
-      updates the whole site.
+   STYLE.CSS — SHARIANA SANTIAGO DIGITAL RESUME
+   Color palette:
+   Dusty Blue: #5992c6
+   Cocoa Brown: #31241f
+   Shilo:      #e9b8c9
+   Torea Bay:  #0a2a92
    ========================================================== */
 
-/* ---------- 1. THEME SETTINGS (edit these!) ---------- */
+
+/* ---------- 1. THEME SETTINGS ---------- */
+
 :root {
-  --maincolor: #2563eb;        /* main color: buttons, links, highlights */
-  --accent-soft: #dbeafe;   /* light version of accent (tags, hovers) */
-  --bg: #6ce71b;            /* page background */
-  --card: #ffffff;          /* card / box background */
-  --text: #3e63b9;          /* main text */
-  --muted: #64748b;         /* lighter secondary text */
-  --border: #e2e8f0;        /* thin lines */
-  --font: "Inter", "Segoe UI", Arial, sans-serif;
-  --radius: 14px;           /* roundness of cards */
-  --max: 1000px;            /* max content width */
+    /* Main color palette */
+    --maincolor: #5992c6;
+    --accent: #0a2a92;
+    --accent-soft: #e9b8c9;
+
+    /* Backgrounds */
+    --bg: #f8f3f4;
+    --card: #ffffff;
+
+    /* Text colors */
+    --text: #31241f;
+    --muted: #76645e;
+    --border: #eadde1;
+
+    /* Design settings */
+    --font: "Inter", "Segoe UI", Arial, sans-serif;
+    --radius: 14px;
+    --max: 1000px;
 }
 
-/* Dark mode: the site switches automatically, or via the toggle button */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --accent: #60a5fa; --accent-soft: #1e3a8a;
-    --bg: #61a324; --card: #111a2e; --text: #e5e7eb;
-    --muted: #94a3b8; --border: #1f2a44;
-  }
-}
-:root[data-theme="dark"] {
-  --accent: #60a5fa; --accent-soft: #1e3a8a;
-  --bg: #317412; --card: #111a2e; --text: #e5e7eb;
-  --muted: #94a3b8; --border: #1f2a44;
+
+/* ---------- 2. BASE STYLING ---------- */
+
+* {
+    box-sizing: border-box;
 }
 
-/* ---------- 2. BASE ---------- */
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
 body {
-  margin: 0; font-family: var(--font); background: var(--bg);
-  color: var(--text); line-height: 1.65;
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-section { max-width: var(--max); margin: 0 auto; padding: 64px 24px; }
-h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .5em; }
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+section {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin: 0 0 .5em;
+}
+
 h2.section-title {
-  font-size: 1.8rem; margin-bottom: 1.2em;
-  display: flex; align-items: center; gap: 14px;
+    font-size: 1.8rem;
+    margin-bottom: 1.2em;
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
-h2.section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+h2.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
 
 /* ---------- 3. NAVIGATION BAR ---------- */
+
 header.site-header {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
 }
+
 nav {
-  max-width: var(--max); margin: 0 auto; padding: 14px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
-.logo { font-weight: 800; font-size: 1.1rem; margin: 0; }
-nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
-nav ul a { color: var(--muted); font-weight: 500; font-size: .95rem; }
-nav ul a:hover, nav ul a.active { color: var(--accent); text-decoration: none; }
-.nav-tools { display: flex; gap: 8px; align-items: center; }
+
+.logo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--text);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul a {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: .95rem;
+}
+
+nav ul a:hover,
+nav ul a.active {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.nav-tools {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
 .icon-btn {
-  background: var(--card); border: 1px solid var(--border); color: var(--text);
-  border-radius: 10px; width: 38px; height: 38px; cursor: pointer; font-size: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 1rem;
 }
-#menu-toggle { display: none; }
+
+#menu-toggle {
+    display: none;
+}
+
 
 /* ---------- 4. HOME / HERO ---------- */
-#home { padding-top: 90px; padding-bottom: 70px; }
-.hero { display: flex; align-items: center; gap: 40px; }
+
+#home {
+    padding-top: 90px;
+    padding-bottom: 70px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
 .avatar {
-  width: 150px; height: 150px; border-radius: 50%; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--accent), #7c3aed);
-  color: #fff; font-size: 3rem; font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--maincolor), var(--accent-soft));
+    color: #ffffff;
+    font-size: 3rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
-.eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
-#home h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: .2em 0; }
-#home .title { font-size: 1.25rem; color: var(--muted); margin-bottom: 1em; }
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.eyebrow {
+    color: var(--maincolor);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .8rem;
+}
+
+#home h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin: .2em 0;
+    color: var(--text);
+}
+
+#home .title {
+    font-size: 1.25rem;
+    color: var(--muted);
+    margin-bottom: 1em;
+}
+
+
+/* ---------- 5. BUTTONS ---------- */
+
 .btn {
-  display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600;
-  background: var(--accent); color: #fff; margin: 6px 8px 0 0; border: 2px solid var(--accent);
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    background: var(--maincolor);
+    color: #ffffff;
+    margin: 6px 8px 0 0;
+    border: 2px solid var(--maincolor);
+    transition: all 0.2s ease;
 }
-.btn:hover { text-decoration: none; filter: brightness(1.1); }
-.btn.secondary { background: transparent; color: var(--accent); }
+
+.btn:hover {
+    text-decoration: none;
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* ---------- 6. CARDS ---------- */
+
+.card {
+    background: var(--card);
+    padding: 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(49, 36, 31, 0.04);
+}
+
+.card h3 {
+    color: var(--text);
+}
+
+.card p {
+    color: var(--muted);
+}
+
+
+/* ---------- 7. EXPERIENCE ---------- */
+
+.timeline {
+    display: grid;
+    gap: 20px;
+}
+
+.job {
+    border-left: 5px solid var(--maincolor);
+}
+
+.meta {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: 0;
+}
+
+.job ul {
+    padding-left: 20px;
+}
+
+.job li {
+    margin-bottom: 8px;
+}
+
+
+/* ---------- 8. SKILLS ---------- */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags span {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+
+/* ---------- 9. CONTACT ---------- */
+
+#contact .card {
+    background: var(--card);
+}
+
+#contact a:not(.btn) {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+
+/* ---------- 10. FOOTER ---------- */
+
+footer {
+    background: var(--text);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* ---------- 11. RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+        font-size: 2.5rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #home {
+        padding-top: 55px;
+    }
+
+    section {
+        padding: 45px 20px;
+    }
+
+    h2.section-title {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* ---------- 12. SMALL MOBILE SCREENS ---------- */
+
+@media (max-width: 480px) {
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul a {
+        font-size: .85rem;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .btn {
+        padding: 10px 17px;
+        font-size: .9rem;
+    }
+
+}
